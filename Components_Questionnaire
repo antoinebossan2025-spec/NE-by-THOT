@@ -1,0 +1,53 @@
+import React, { useState } from 'react';
+
+const Questionnaire = () => {
+  const [answers, setAnswers] = useState({
+    F1: 3, // Niveau numérique (1-6)
+    F2: 'B', // Clarté projet (A/B/C/D)
+    F3: 'C', // Délai (A/B/C/D/E)
+    F4: [1, 2, 3, 4, 5], // Classement des freins
+    F5: 'B', // Disponibilité (A/B/C/D)
+    F6: ['Télétravail hybride'], // Mobilité
+    F7a: 3, F7b: 3, F7c: 3, F7d: 3, F7e: 3, F7f: 3, // Confiance marché
+    O1: '', O2: '', O3: '', O4: '', O5: '' // Questions ouvertes
+  });
+
+  const calculateScores = () => {
+    // Calcul des scores S1/S2/S3
+    const S1 = (answers.F2 === 'A' ? 3 : answers.F2 === 'B' ? 2 : answers.F2 === 'C' ? 1 : 0) * 3 +
+               (answers.F3 === 'A' ? 3 : answers.F3 === 'B' ? 2 : answers.F3 === 'C' ? 1 : 0);
+    return { S1, S2: 0, S3: 0 }; // À compléter
+  };
+
+  return (
+    <div className="questionnaire">
+      <h2>Questionnaire de Maturité</h2>
+
+      {/* Bloc 1 */}
+      <div className="block">
+        <h3>Votre niveau en numérique</h3>
+        {[1,2,3,4,5,6].map(num => (
+          <button key={num} onClick={() => setAnswers({...answers, F1: num})}>
+            {num}
+          </button>
+        ))}
+      </div>
+
+      {/* Bloc 2 */}
+      <div className="block">
+        <h3>Clarté de votre projet</h3>
+        {['A', 'B', 'C', 'D'].map(option => (
+          <button key={option} onClick={() => setAnswers({...answers, F2: option})}>
+            {option === 'A' ? 'Idée précise' :
+             option === 'B' ? 'Direction générale' :
+             option === 'C' ? 'Plusieurs pistes' : 'Je ne sais pas'}
+          </button>
+        ))}
+      </div>
+
+      {/* Autres blocs... */}
+    </div>
+  );
+};
+
+export default Questionnaire;
